@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>StepUp Education | Agent Registration</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: #ffffff;
+            width: 100%;
+            max-width: 900px;
+            border-radius: 18px;
+            box-shadow: 0 18px 45px rgba(0,0,0,0.35);
+            overflow: hidden;
+        }
+
+        .header {
+            background: #0b3c5d;
+            padding: 30px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .header img {
+            width: 110px;
+            height: auto;
+            margin-bottom: 12px;
+        }
+
+        .header h1 {
+            margin: 5px 0;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .header p {
+            margin: 0;
+            font-size: 15px;
+            opacity: 0.9;
+        }
+
+        .form-section {
+            padding: 35px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            display: block;
+            color: #333;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: none;
+            height: 90px;
+        }
+
+        .btn {
+            margin-top: 30px;
+            width: 100%;
+            padding: 15px;
+            background: #0b3c5d;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            background: #145374;
+        }
+
+        /* Success Page */
+        .success {
+            display: none;
+            padding: 70px 30px;
+            text-align: center;
+        }
+
+        .success img {
+            width: 120px;
+            margin-bottom: 20px;
+        }
+
+        .success h2 {
+            color: #0b3c5d;
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .success p {
+            font-size: 16px;
+            color: #444;
+            margin-bottom: 12px;
+        }
+
+        .success span {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 10px 24px;
+            background: #e6f4ff;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #0b3c5d;
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 13px;
+            padding: 15px;
+            background: #f4f6f8;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <img src="logo.png" alt="StepUp for Students Logo">
+        <h1>StepUp Education</h1>
+        <p>B2B Authorized Agent Registration Portal</p>
+    </div>
+
+    <!-- FORM -->
+    <div class="form-section" id="formSection">
+        <form onsubmit="submitForm(event)">
+            <div class="form-grid">
+
+                <div>
+                    <label>Company Name</label>
+                    <input type="text" required>
+                </div>
+
+                <div>
+                    <label>Company Registration Number</label>
+                    <input type="text" required>
+                </div>
+
+                <div>
+                    <label>Contact Person Name</label>
+                    <input type="text" required>
+                </div>
+
+                <div>
+                    <label>Contact Email</label>
+                    <input type="email" required>
+                </div>
+
+                <div>
+                    <label>Contact Phone</label>
+                    <input type="tel" required>
+                </div>
+
+                <div>
+                    <label>Country</label>
+                    <select required>
+                        <option value="">Select Country</option>
+                        <option>India</option>
+                        <option>UAE</option>
+                        <option>Canada</option>
+                        <option>UK</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>City</label>
+                    <input type="text" required>
+                </div>
+
+                <div>
+                    <label>Years of Experience</label>
+                    <input type="number" min="0" required>
+                </div>
+
+                <div style="grid-column: span 2;">
+                    <label>Company Address</label>
+                    <textarea required></textarea>
+                </div>
+
+            </div>
+
+            <button class="btn" type="submit">Register as Authorized Agent</button>
+        </form>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="success" id="successSection">
+        <img src="logo.png" alt="StepUp Logo">
+        <h2>Registration Successful!</h2>
+        <p>Thank you for registering with <strong>StepUp Education</strong>.</p>
+        <p>Our team will contact you shortly after verification.</p>
+        <span>Welcome to the StepUp B2B Partner Network</span>
+    </div>
+
+    <footer>
+        © 2026 StepUp Education. All Rights Reserved.
+    </footer>
+
+</div>
+
+<script>
+    function submitForm(event) {
+        event.preventDefault();
+        document.getElementById("formSection").style.display = "none";
+        document.getElementById("successSection").style.display = "block";
+    }
+</script>
+
+</body>
+</html>
